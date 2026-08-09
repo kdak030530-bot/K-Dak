@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-Dak Online Order</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 15px; background: #f8f9fa; color: #333; }
+    
+    /* 상단 헤더 및 브랜딩 */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #ddd; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.8rem; color: #d9534f; }
+    .lang-btn { padding: 6px 12px; background: #fff; border: 1px solid #ccc; border-radius: 20px; cursor: pointer; font-weight: bold; }
+
+    .container { max-width: 950px; margin: 0 auto; display: flex; gap: 20px; flex-wrap: wrap; }
+    .menu-section { flex: 1.3; min-width: 320px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .cart-section { flex: 0.8; min-width: 300px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+    /* 메인 카테고리 & 서브 카테고리 탭 */
+    .main-category-tabs { display: flex; gap: 10px; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .main-tab-btn { padding: 10px 18px; border: none; background: #f1f3f5; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem; }
+    .main-tab-btn.active { background: #d9534f; color: white; }
+
+    .sub-category-tabs { display: flex; gap: 6px; margin-bottom: 15px; overflow-x: auto; padding-bottom: 5px; }
+    .sub-tab-btn { padding: 6px 12px; border: 1px solid #dee2e6; background: #fff; border-radius: 15px; cursor: pointer; white-space: nowrap; font-size: 0.85rem; }
+    .sub-tab-btn.active { background: #0084ff; color: white; border-color: #0084ff; font-weight: bold; }
+
+    /* 메뉴 아이템 카드 */
+    .item { display: flex; gap: 12px; border-bottom: 1px solid #eee; padding: 12px 0; align-items: center; }
+    .item img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; background: #eee; }
+    .item-info { flex: 1; }
+    .item-title { font-size: 1rem; font-weight: bold; margin-bottom: 4px; }
+    .item-price { color: #28a745; font-weight: bold; }
+
+    /* 장바구니 영역 */
+    .cart-header { display: flex; justify-content: space-between; align-items: center; }
+    .cart-header h2 { margin: 0; }
+    .btn-clear { background: #dc3545; color: white; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: bold; }
+
+    .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.95rem; }
+    .qty-controls { display: flex; align-items: center; gap: 4px; }
+    .qty-btn { padding: 2px 8px; background: #ddd; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    /* 수량 수동 직접 입력 input */
+    .qty-input { width: 45px !important; text-align: center; padding: 3px !important; margin: 0 !important; font-weight: bold; }
+    
+    input, select { width: 100%; padding: 10px; margin: 5px 0 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+    
+    /* QR 코드 노출 영역 */
+    .qr-container { text-align: center; margin: 10px 0; display: none; background: #f0f4f8; padding: 15px; border-radius: 8px; }
+    .qr-container img { max-width: 180px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+    /* 액션 버튼 */
+    button.action-btn { width: 100%; padding: 12px; margin-top: 8px; border: none; border-radius: 6px; font-size: 0.95rem; font-weight: bold; cursor: pointer; }
+    .btn-messenger { background: #0084ff; color: white; }
+    .btn-copy { background: #495057; color: white; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">
+    <h1>K-Dak</h1>
+  </div>
+  <button class="lang-btn" onclick="toggleLanguage()" id="txt-lang-toggle">한국어</button>
+</div>
+
+<div class="container">
+  <!-- 메뉴 영역 -->
+  <div class="menu-section">
+    <!-- 메인 카테고리 탭 -->
+    <div class="main-category-tabs" id="main-category-tabs"></div>
+    <!-- 서브 카테고리 탭 -->
+    <div class="sub-category-tabs" id="sub-category-tabs"></div>
+    <!-- 메뉴 목록 -->
+    <div id="menu-list"></div>
+  </div>
+
+  <!-- 장바구니 및 주문 입력 영역 -->
+  <div class="cart-section">
+    <div class="cart-header">
+      <h2 id="txt-cart-title">Shopping Cart</h2>
+      <button class="btn-clear" onclick="clearCart()" id="btn-clear-txt">CLEAR</button>
+    </div>
+    <div id="cart-items" style="margin-top: 15px;"></div>
+    <hr>
+    <h3><span id="txt-total">Total</span>: ₱<span id="total-price">0</span></h3>
+
+    <!-- 주문자 정보 -->
+    <label id="lbl-name">Name:</label>
+    <input type="text" id="cust-name" placeholder="Name">
+
+    <label id="lbl-phone">Contact Number:</label>
+    <input type="text" id="cust-phone" placeholder="09123456789">
+
+    <!-- 3. 매장 선택 (Bay Branch / Los Baños Branch) -->
+    <label id="lbl-store">Select Store Branch:</label>
+    <select id="store-name" onchange="updatePaymentQR()">
+      <option value="bay">Bay Branch</option>
+      <option value="los_banos">Los Baños Branch</option>
+    </select>
+
+    <!-- Pick-up / Delivery 선택 -->
+    <label id="lbl-order-type">Order Type:</label>
+    <select id="order-type" onchange="renderCart()">
+      <option value="pickup">Pick-up</option>
+      <option value="delivery">Delivery (+70 PHP)</option>
+    </select>
+
+    <!-- 5. 결제 수단 (COD 제거 -> GCash, Maya만 지원) -->
+    <label id="lbl-payment">Mode of Payment:</label>
+    <select id="payment-method" onchange="updatePaymentQR()">
+      <option value="GCash">GCash</option>
+      <option value="Maya">Maya</option>
+    </select>
+
+    <!-- QR 코드 표시 박스 -->
+    <div id="qr-box" class="qr-container">
+      <p id="qr-desc" style="margin-top:0; font-size:0.85rem; font-weight:bold;"></p>
+      <img id="qr-img" src="" alt="Payment QR Code">
+    </div>
+
+    <!-- 버튼 그룹 -->
+    <button class="action-btn btn-messenger" onclick="sendToMessenger()" id="btn-msg">Order via Facebook Messenger</button>
+    <button class="action-btn btn-copy" onclick="copyToClipboard()" id="btn-cp">Copy Order Text</button>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'en'; // 기본 언어: 영어
+
+  const i18n = {
+    en: {
+      langToggle: "한국어",
+      cartTitle: "Shopping Cart",
+      clearBtn: "CLEAR",
+      total: "Total",
+      lblName: "Name:",
+      lblPhone: "Contact Number:",
+      lblStore: "Select Store Branch:",
+      lblOrderType: "Order Type:",
+      lblPayment: "Mode of Payment:",
+      btnMsg: "Order via Facebook Messenger",
+      btnCopy: "Copy Order Text",
+      cartEmpty: "Your cart is empty.",
+      addBtn: "Add",
+      copiedMsg: "Order summary copied! Please paste (Ctrl+V) in Messenger.",
+      textCopiedMsg: "Order summary copied to clipboard!",
+      emptyAlert: "Your cart is empty.",
+      allSubCategory: "All",
+      qrGcashMsg: "Scan with GCash app to pay.",
+      qrMayaMsg: "Scan with Maya app to pay.",
+      deliveryFeeText: "Delivery Fee",
+      pickupOption: "Pick-up",
+      deliveryOption: "Delivery (+70 PHP)",
+      bayBranchText: "Bay Branch",
+      lbBranchText: "Los Baños Branch"
+    },
+    ko: {
+      langToggle: "English",
+      cartTitle: "장바구니",
+      clearBtn: "비우기",
+      total: "총 금액",
+      lblName: "성함:",
+      lblPhone: "연락처:",
+      lblStore: "주문하는 가게 선택:",
+      lblOrderType: "주문 방식:",
+      lblPayment: "결제 수단 (Mode of Payment):",
+      btnMsg: "Facebook Messenger로 주문하기",
+      btnCopy: "주문내역 텍스트 복사",
+      cartEmpty: "장바구니가 비어 있습니다.",
+      addBtn: "담기",
+      copiedMsg: "주문 내역이 복사되었습니다. 메신저 창이 열리면 붙여넣기(Ctrl+V) 해주세요!",
+      textCopiedMsg: "주문 내역이 텍스트로 복사되었습니다!",
+      emptyAlert: "장바구니가 비어 있습니다.",
+      allSubCategory: "전체",
+      qrGcashMsg: "GCash 스캔 후 입금해 주세요.",
+      qrMayaMsg: "Maya 스캔 후 입금해 주세요.",
+      deliveryFeeText: "배달비",
+      pickupOption: "픽업 (Pick-up)",
+      deliveryOption: "배달 (Delivery +70 PHP)",
+      bayBranchText: "Bay 지점",
+      lbBranchText: "Los Baños 지점"
+    }
+  };
+
+  // Facebook Messenger 지점별 링크 설정
+  const storeLinks = {
+    "bay": "https://m.me/YOUR_BAY_PAGE_ID",
+    "los_banos": "https://m.me/YOUR_LOS_BANOS_PAGE_ID"
+  };
+
+  // 지점별 QR 코드 이미지 경로 설정
+  const qrImages = {
+    "bay": {
+      "GCash": "images/bay-gcash.jpg",
+      "Maya": "images/bay-maya.jpg"
+    },
+    "los_banos": {
+      "GCash": "images/lb-gcash.jpg",
+      "Maya": "images/lb-maya.jpg"
+    }
+  };
+
+  // ==========================================
+  // [2번 항목] 메인 및 서브 카테고리 설정
+  // ==========================================
+  const mainCategories = ["Food", "Beverages", "Groceries"];
+
+  const subCategories = {
+    "Food": ["All", "Kimbap", "Bunsik", "Dakgangjeong", "Meals", "Sushi", "Salad", "Tonkatsu", "Fry", "Noodles"],
+    "Beverages": ["All", "Coffee", "Tea", "Soda"],
+    "Groceries": ["All", "Ramen", "Snacks", "Drinks", "Sauce"]
+  };
+
+  // 예시 상품 데이터
+  const products = [
+    { id: 1, name_en: "Kimbap Set", name_ko: "김밥 세트", price: 180, mainCat: "Food", subCat: "Kimbap", img: "images/kimbap.jpg" },
+    { id: 2, name_en: "Dakgangjeong (L)", name_ko: "닭강정 (대)", price: 350, mainCat: "Food", subCat: "Dakgangjeong", img: "images/dakgangjeong.jpg" },
+    { id: 3, name_en: "Shin Ramyun (5pack)", name_ko: "신라면 5팩", price: 250, mainCat: "Groceries", subCat: "Ramen", img: "images/shin-ramyun.jpg" },
+    { id: 4, name_en: "Iced Americano", name_ko: "아이스 아메리카노", price: 100, mainCat: "Beverages", subCat: "Coffee", img: "images/americano.jpg" }
+  ];
+
+  let currentMainCategory = "Food";
+  let currentSubCategory = "All";
+  let cart = [];
+  const DELIVERY_FEE = 70;
+
+  function toggleLanguage() {
+    currentLang = currentLang === 'en' ? 'ko' : 'en';
+    updateUITexts();
+    renderMainCategories();
+    renderSubCategories();
+    renderMenu();
+    renderCart();
+    updatePaymentQR();
+  }
+
+  function updateUITexts() {
+    const t = i18n[currentLang];
+    document.getElementById('txt-lang-toggle').innerText = t.langToggle;
+    document.getElementById('txt-cart-title').innerText = t.cartTitle;
+    document.getElementById('btn-clear-txt').innerText = t.clearBtn;
+    document.getElementById('txt-total').innerText = t.total;
+    document.getElementById('lbl-name').innerText = t.lblName;
+    document.getElementById('lbl-phone').innerText = t.lblPhone;
+    document.getElementById('lbl-store').innerText = t.lblStore;
+    document.getElementById('lbl-order-type').innerText = t.lblOrderType;
+    document.getElementById('lbl-payment').innerText = t.lblPayment;
+    document.getElementById('btn-msg').innerText = t.btnMsg;
+    document.getElementById('btn-cp').innerText = t.btnCopy;
+
+    const orderTypeSelect = document.getElementById('order-type');
+    orderTypeSelect.options[0].text = t.pickupOption;
+    orderTypeSelect.options[1].text = t.deliveryOption;
+
+    const storeSelect = document.getElementById('store-name');
+    storeSelect.options[0].text = t.bayBranchText;
+    storeSelect.options[1].text = t.lbBranchText;
+  }
+
+  // 메인 카테고리 렌더링
+  function renderMainCategories() {
+    const container = document.getElementById('main-category-tabs');
+    container.innerHTML = mainCategories.map(cat => `
+      <button class="main-tab-btn ${cat === currentMainCategory ? 'active' : ''}" onclick="selectMainCategory('${cat}')">${cat}</button>
+    `).join('');
+  }
+
+  function selectMainCategory(cat) {
+    currentMainCategory = cat;
+    currentSubCategory = "All";
+    renderMainCategories();
+    renderSubCategories();
+    renderMenu();
+  }
+
+  // 서브 카테고리 렌더링
+  function renderSubCategories() {
+    const container = document.getElementById('sub-category-tabs');
+    const list = subCategories[currentMainCategory] || ["All"];
+    const t = i18n[currentLang];
+
+    container.innerHTML = list.map(sub => {
+      const label = sub === "All" ? t.allSubCategory : sub;
+      return `<button class="sub-tab-btn ${sub === currentSubCategory ? 'active' : ''}" onclick="selectSubCategory('${sub}')">${label}</button>`;
+    }).join('');
+  }
+
+  function selectSubCategory(sub) {
+    currentSubCategory = sub;
+    renderSubCategories();
+    renderMenu();
+  }
+
+  // 메뉴 필터링 및 출력
+  function renderMenu() {
+    const list = document.getElementById('menu-list');
+    const filtered = products.filter(p => {
+      const matchMain = p.mainCat === currentMainCategory;
+      const matchSub = currentSubCategory === "All" || p.subCat === currentSubCategory;
+      return matchMain && matchSub;
+    });
+
+    const t = i18n[currentLang];
+
+    if(filtered.length === 0) {
+      list.innerHTML = `<p style="color:#888; padding: 15px 0;">No items found in this category.</p>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(p => {
+      const name = currentLang === 'en' ? p.name_en : p.name_ko;
+      return `
+        <div class="item">
+          <img src="${p.img}" alt="${name}" onerror="this.src='https://via.placeholder.com/70?text=No+Image'">
+          <div class="item-info">
+            <div class="item-title">${name}</div>
+            <div class="item-price">₱${p.price}</div>
+          </div>
+          <button class="qty-btn" style="padding:6px 12px; background:#0084ff; color:white;" onclick="addToCart(${p.id})">${t.addBtn}</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 장바구니 로직
+  function addToCart(productId) {
+    const exist = cart.find(item => item.id === productId);
+    if (exist) {
+      exist.qty++;
+    } else {
+      const prod = products.find(p => p.id === productId);
+      cart.push({ ...prod, qty: 1 });
+    }
+    renderCart();
+  }
+
+  function updateQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (item) {
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+    }
+    renderCart();
+  }
+
+  // [4번 항목] 숫자를 직접 수정하는 함수
+  function inputQty(id, value) {
+    const num = parseInt(value, 10);
+    if (isNaN(num) || num <= 0) {
+      cart = cart.filter(i => i.id !== id);
+    } else {
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty = num;
+    }
+    renderCart();
+  }
+
+  function clearCart() {
+    cart = [];
+    renderCart();
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cart-items');
+    const t = i18n[currentLang];
+    const isDelivery = document.getElementById('order-type').value === 'delivery';
+
+    if (cart.length === 0) {
+      container.innerHTML = `<p style="color:#777;">${t.cartEmpty}</p>`;
+      document.getElementById('total-price').innerText = "0";
+      return;
+    }
+
+    let subtotal = 0;
+    let html = cart.map(item => {
+      subtotal += item.price * item.qty;
+      const name = currentLang === 'en' ? item.name_en : item.name_ko;
+      return `
+        <div class="cart-item">
+          <div>
+            <strong>${name}</strong><br>
+            ₱${item.price} x ${item.qty} = ₱${item.price * item.qty}
+          </div>
+          <!-- 수량 변경: 버튼 + 숫자 입력 필드 -->
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+            <input type="number" class="qty-input" value="${item.qty}" min="1" onchange="inputQty(${item.id}, this.value)">
+            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    if (isDelivery) {
+      html += `
+        <div class="cart-item" style="color: #d9534f; font-weight: bold; border-top: 1px dashed #ccc; padding-top: 8px;">
+          <div>+ ${t.deliveryFeeText}</div>
+          <div>₱${DELIVERY_FEE}</div>
+        </div>
+      `;
+    }
+
+    container.innerHTML = html;
+    const finalTotal = subtotal + (isDelivery ? DELIVERY_FEE : 0);
+    document.getElementById('total-price').innerText = finalTotal;
+  }
+
+  // 지점별 QR 업데이트
+  function updatePaymentQR() {
+    const storeKey = document.getElementById('store-name').value;
+    const method = document.getElementById('payment-method').value;
+    
+    const qrBox = document.getElementById('qr-box');
+    const qrImg = document.getElementById('qr-img');
+    const qrDesc = document.getElementById('qr-desc');
+    const t = i18n[currentLang];
+
+    if (qrImages[storeKey] && qrImages[storeKey][method]) {
+      qrImg.src = qrImages[storeKey][method];
+      qrDesc.innerText = method === "GCash" ? t.qrGcashMsg : t.qrMayaMsg;
+      qrBox.style.display = "block";
+    } else {
+      qrBox.style.display = "none";
+    }
+  }
+
+  // 주문 내역 생성
+  function buildOrderText() {
+    const name = document.getElementById('cust-name').value || (currentLang === 'en' ? "Not specified" : "미입력");
+    const phone = document.getElementById('cust-phone').value || (currentLang === 'en' ? "Not specified" : "미입력");
+    
+    const storeSelect = document.getElementById('store-name');
+    const storeText = storeSelect.options[storeSelect.selectedIndex].text;
+    
+    const orderTypeSelect = document.getElementById('order-type');
+    const orderTypeText = orderTypeSelect.options[orderTypeSelect.selectedIndex].text;
+    const isDelivery = orderTypeSelect.value === 'delivery';
+
+    const payment = document.getElementById('payment-method').value;
+    const total = document.getElementById('total-price').innerText;
+
+    if (cart.length === 0) return null;
+
+    if (currentLang === 'en') {
+      let itemsText = cart.map(i => `- ${i.name_en} x ${i.qty} (${i.price * i.qty} PHP)`).join('\n');
+      if (isDelivery) itemsText += `\n- Delivery Fee: ${DELIVERY_FEE} PHP`;
+
+      return `[K-Dak Order Request]\n` +
+             `Branch: ${storeText}\n` +
+             `Order Type: ${orderTypeText}\n` +
+             `Name: ${name}\n` +
+             `Contact: ${phone}\n` +
+             `Payment: ${payment}\n\n` +
+             `[Order Items]\n${itemsText}\n\n` +
+             `Total: ${total} PHP`;
+    } else {
+      let itemsText = cart.map(i => `- ${i.name_ko} x ${i.qty} (${i.price * i.qty} PHP)`).join('\n');
+      if (isDelivery) itemsText += `\n- 배달비: ${DELIVERY_FEE} PHP`;
+
+      return `[K-Dak 주문 요청]\n` +
+             `매장: ${storeText}\n` +
+             `주문 방식: ${orderTypeText}\n` +
+             `성함: ${name}\n` +
+             `연락처: ${phone}\n` +
+             `결제수단: ${payment}\n\n` +
+             `[주문 내역]\n${itemsText}\n\n` +
+             `총 금액: ${total} PHP`;
+    }
+  }
+
+  function sendToMessenger() {
+    const text = buildOrderText();
+    const t = i18n[currentLang];
+    if (!text) { alert(t.emptyAlert); return; }
+
+    navigator.clipboard.writeText(text);
+    alert(t.copiedMsg);
+
+    const storeKey = document.getElementById('store-name').value;
+    const targetLink = storeLinks[storeKey];
+    window.open(targetLink, '_blank');
+  }
+
+  function copyToClipboard() {
+    const text = buildOrderText();
+    const t = i18n[currentLang];
+    if (!text) { alert(t.emptyAlert); return; }
+
+    navigator.clipboard.writeText(text).then(() => {
+      alert(t.textCopiedMsg);
+    });
+  }
+
+  // 초기화
+  updateUITexts();
+  renderMainCategories();
+  renderSubCategories();
+  renderMenu();
+  renderCart();
+  updatePaymentQR();
+</script>
+</body>
+</html>
