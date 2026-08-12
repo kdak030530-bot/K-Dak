@@ -70,14 +70,10 @@
        반응형 스타일 (모바일 환경 768px 이하)
        ========================================== */
     @media (max-width: 768px) {
-      .cart-nav-btn { display: flex; } /* 상단 장바구니 버튼 표시 */
-      
+      .cart-nav-btn { display: flex; }
       .menu-section, .cart-section { flex: 1 1 100%; width: 100%; }
-      
-      /* 기본적으로 모바일에서는 현재 선택된 View만 보여줌 */
       body.view-menu .cart-section { display: none; }
       body.view-cart .menu-section { display: none; }
-      
       .mobile-nav { display: flex; gap: 8px; }
     }
   </style>
@@ -146,7 +142,7 @@
     </select>
 
     <div id="qr-box" class="qr-container">
-      <p id="qr-desc" style="margin-top:0; font-size:0.85rem; font-weight:bold;"></p>
+      <p id="qr-desc" style="margin-top:0; font-size:0.85rem; font-weight:bold; line-height: 1.4;"></p>
       <img id="qr-img" src="" alt="Payment QR Code">
     </div>
 
@@ -177,8 +173,8 @@
       textCopiedMsg: "Order summary copied to clipboard!",
       emptyAlert: "Your cart is empty.",
       allSubCategory: "All",
-      qrGcashMsg: "Scan with GCash app to pay."</br></br>"CH***I K."</br>"+63 9065428179",
-      qrMayaMsg: "Scan with Maya app to pay."</br></br>"CH***I K."</br>"+63 9065428179",
+      qrGcashMsg: "Scan with GCash app to pay.<br>CH***I K.<br>+63 9065428179",
+      qrMayaMsg: "Scan with Maya app to pay.<br>CH***I K.<br>+63 9065428179",
       deliveryFeeText: "Delivery Fee",
       pickupOption: "Pick-up",
       deliveryOption: "Delivery (+70 PHP)",
@@ -204,8 +200,8 @@
       textCopiedMsg: "주문 내역이 텍스트로 복사되었습니다!",
       emptyAlert: "장바구니가 비어 있습니다.",
       allSubCategory: "전체",
-      qrGcashMsg: "GCash 스캔 후 입금해 주세요." </br></br>"CH***I K."</br>"+63 9065428179",
-      qrMayaMsg: "Maya 스캔 후 입금해 주세요." </br></br>"CH***I K."</br>"+63 9065428179",
+      qrGcashMsg: "Scan with GCash app to pay.<br>CH***I K.<br>+63 9065428179",
+      qrMayaMsg: "Scan with Maya app to pay.<br>CH***I K.<br>+63 9065428179",
       deliveryFeeText: "배달비",
       pickupOption: "픽업 (Pick-up)",
       deliveryOption: "배달 (Delivery +70 PHP)",
@@ -220,15 +216,10 @@
     "los_banos": "https://m.me/YOUR_LOS_BANOS_PAGE_ID"
   };
 
+  // QR 이미지 경로 설정 (images/gcash.jpg, images/maya.jpg)
   const qrImages = {
-    "bay": {
-      "GCash": "images/gcash.jpg",
-      "Maya": "images/maya.jpg"
-    },
-    "los_banos": {
-      "GCash": "images/gcash.jpg",
-      "Maya": "images/maya.jpg"
-    }
+    "GCash": "images/gcash.jpg",
+    "Maya": "images/maya.jpg"
   };
 
   const mainCategories = ["Food", "Beverages", "Groceries"];
@@ -251,7 +242,6 @@
   let cart = [];
   const DELIVERY_FEE = 70;
 
-  // 화면 전환 함수 (모바일용)
   function showView(view) {
     document.body.className = view === 'cart' ? 'view-cart' : 'view-menu';
     document.getElementById('btn-tab-menu').className = view === 'menu' ? 'active' : '';
@@ -396,7 +386,6 @@
     const t = i18n[currentLang];
     const isDelivery = document.getElementById('order-type').value === 'delivery';
 
-    // 수량 개수 배지 업데이트
     const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
     document.getElementById('cart-badge').innerText = totalCount;
     document.getElementById('mobile-cart-count').innerText = totalCount;
@@ -441,7 +430,6 @@
   }
 
   function updatePaymentQR() {
-    const storeKey = document.getElementById('store-name').value;
     const method = document.getElementById('payment-method').value;
     
     const qrBox = document.getElementById('qr-box');
@@ -449,9 +437,9 @@
     const qrDesc = document.getElementById('qr-desc');
     const t = i18n[currentLang];
 
-    if (qrImages[storeKey] && qrImages[storeKey][method]) {
-      qrImg.src = qrImages[storeKey][method];
-      qrDesc.innerText = method === "GCash" ? t.qrGcashMsg : t.qrMayaMsg;
+    if (qrImages[method]) {
+      qrImg.src = qrImages[method];
+      qrDesc.innerHTML = method === "GCash" ? t.qrGcashMsg : t.qrMayaMsg;
       qrBox.style.display = "block";
     } else {
       qrBox.style.display = "none";
