@@ -231,10 +231,59 @@
   };
 
   const products = [id	name_en	name_ko	price	mainCat	subCat	img
-    { id: 1, name_en: "Kimbap Set", name_ko: "김밥 세트", price: 180, mainCat: "Food", subCat: "Kimbap", img: "images/kimbap.jpg" },
-    { id: 2, name_en: "Dakgangjeong (L)", name_ko: "닭강정 (대)", price: 350, mainCat: "Food", subCat: "Dakgangjeong", img: "images/dakgangjeong.jpg" },
-    { id: 3, name_en: "Shin Ramyun (5pack)", name_ko: "신라면 5팩", price: 250, mainCat: "Groceries", subCat: "Ramen", img: "images/shin-ramyun.jpg" },
-    { id: 4, name_en: "Iced Americano", name_ko: "아이스 아메리카노", price: 100, mainCat: "Beverages", subCat: "Coffee", img: "images/americano.jpg" }
+1	Beef Kimbap	소고기 김밥	170	Food	Kimbap	images/beef-kimbap.jpg
+2	Kimbap	김밥	140	Food	Kimbap	images/kimbap.jpg
+3	Cheese Kimbap	치즈 김밥	170	Food	Kimbap	images/cheese-kimbap.jpg
+4	Tuna Kimbap	참치 김밥	170	Food	Kimbap	images/tuna-kimbap.jpg
+5	Egg Kimbap	계란말이 김밥	170	Food	Kimbap	images/egg-kimbap.jpg
+6	Kimchi Kimbap	김치 김밥	170	Food	Kimbap	images/kimchi-kimbap.jpg
+7	Spam Kimbap	스팸 김밥	170	Food	Kimbap	images/spam-kimbap.jpg
+8	Seotteok Seotteok	소떡 소떡	100	Food	Bunsik	images/seotteok-seotteok.jpg
+9	Mozarella Hotdog	모짜렐라 핫도그	120	Food	Bunsik	images/mozarella-hotdog.jpg
+10	Fish Cake Bar	어묵바	120	Food	Bunsik	images/fish-cake-bar.jpg
+11	Kimmari	김말이	100	Food	Bunsik	images/kimmari.jpg
+12	Jin Mandu	진만두	200	Food	Bunsik	images/jin-mandu.jpg
+13	Gun Mandu	군만두	200	Food	Bunsik	images/gun-mandu.jpg
+14	Odeng	오뎅	180	Food	Bunsik	images/odeng.jpg
+15	Tteokpokki	떡볶이	200	Food	Bunsik	images/tteokpokki.jpg
+16	Rakpokki	라볶이	250	Food	Bunsik	images/rakpokki.jpg
+17	Original	오리지날 닭강정	279	Food	Dakgangjeong	images/original.jpg
+18	Honey Garlic	허니 갈릭 닭강정	279	Food	Dakgangjeong	images/honey-garlic.jpg
+19	Buldak Mayo	불닭마요 닭강정	299	Food	Dakgangjeong	images/buldak-mayo.jpg
+20	Bburingkle Cheese	뿌링클 닭강정	299	Food	Dakgangjeong	images/bburingkle-cheese.jpg
+21	Original Meal	오리지날 닭강정 세트	199	Food	Dakgangjeong meal	images/original-meal.jpg
+22	Honey Garlic Meal	허니 갈릭 닭강정 세트	199	Food	Dakgangjeong meal	images/honey-garlic-meal.jpg
+23	Buldak Mayo Meal	불닭마요 닭강정 세트	219	Food	Dakgangjeong meal	images/buldak-mayo-meal.jpg
+24	Bburingkle Cheese Meal	뿌링클 닭강정 세트	219	Food	Dakgangjeong meal	images/bburingkle-cheese-meal.jpg
+25	Bossam	보쌈	400	Food	Meals	images/bossam.jpg
+26	Galbitang	갈비탕	380	Food	Meals	images/galbitang.jpg
+27	Bulgogi Jeongol	불고기 전골	850	Food	Meals	images/bulgogi-jeongol.jpg
+28	Jeyuk	제육	250	Food	Meals	images/jeyuk.jpg
+29	Manduguk	만두국	250	Food	Meals	images/manduguk.jpg
+30	Jjajangmyeon	짜장면	250	Food	Meals	images/jjajangmyeon.jpg
+31	Bulgogi	불고기	250	Food	Meals	images/bulgogi.jpg
+32	Dragon Roll	드래곤 롤	180	Food	Sushi	images/dragon-roll.jpg
+33	Tofu Curd Sushi	유부 초밥 	250	Food	Sushi	images/tofu-curd-sushi.jpg
+34	California Maki	캘리포니아 롤	180	Food	Sushi	images/california-maki.jpg
+35	Crunch Maki	크런치 스시	180	Food	Sushi	images/crunch-maki.jpg
+36	Tamago Roll	타마고 롤	180	Food	Sushi	images/tamago-roll.jpg
+37	Crab Roll	크랩말이	120	Food	Sushi	images/crab-roll.jpg
+38	Futo Maki	후토마끼	200	Food	Sushi	images/futo-maki.jpg
+39	Beef Maki	비프 마키	200	Food	Sushi	images/beef-maki.jpg
+40	Oriental Chicken	오리엔탈 치킨 샐러드	180	Food	Salad	images/oriental-chicken.jpg
+41	Chicken Teriyaki	치킨 데리야끼 샐러드	180	Food	Salad	images/chicken-teriyaki.jpg
+42	Kani	카니 샐러드	180	Food	Salad	images/kani.jpg
+43	Curry Tonkatsu	카레 돈카츠	250	Food	Tonkatsu	images/curry-tonkatsu.jpg
+44	Teriyaki Tonkatsu	데리야끼 돈카츠	250	Food	Tonkatsu	images/teriyaki-tonkatsu.jpg
+45	Omurice	오므라이스	250	Food	Meals	images/omurice.jpg
+46	Tempura	새우튀김	250	Food	Fry	images/tempura.jpg
+47	Calamari	오징어튀김	250	Food	Fry	images/calamari.jpg
+48	Memil Soba	메밀소바	230	Food	Noodles 	images/memil-soba.jpg
+49	Udon	우동	200	Food	Noodles 	images/udon.jpg
+50	French Fries	감자튀김	100	Food	Fry	images/french-fries.jpg
+51	Rice	밥	50	Food	Extra Add-ons	images/rice.jpg
+52	Bburingkle Powder	뿌링클 가루	30	Food	Extra Add-ons	images/bburingkle-powder.jpg
+53	Buldak Mayo	불닭 마요	60	Food	Extra Add-ons	images/buldak-mayo.jpg
   ];
 
   let currentMainCategory = "Food";
