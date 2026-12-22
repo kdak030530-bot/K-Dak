@@ -230,12 +230,105 @@
     "Groceries": ["All", "Ramen", "Snacks", "Drinks", "Sauce"]
   };
 
-  const products = [id	name_en	name_ko	price	mainCat	subCat	img
-    { id: 1, name_en: "Kimbap Set", name_ko: "김밥 세트", price: 180, mainCat: "Food", subCat: "Kimbap", img: "images/kimbap.jpg" },
-    { id: 2, name_en: "Dakgangjeong (L)", name_ko: "닭강정 (대)", price: 350, mainCat: "Food", subCat: "Dakgangjeong", img: "images/dakgangjeong.jpg" },
-    { id: 3, name_en: "Shin Ramyun (5pack)", name_ko: "신라면 5팩", price: 250, mainCat: "Groceries", subCat: "Ramen", img: "images/shin-ramyun.jpg" },
-    { id: 4, name_en: "Iced Americano", name_ko: "아이스 아메리카노", price: 100, mainCat: "Beverages", subCat: "Coffee", img: "images/americano.jpg" }
-  ];
+  
+const products = [
+  // =========================
+  // KIMBAP
+  // =========================
+  { id: 1, name_en: "Beef Kimbap", name_ko: "소고기 김밥", price: 170, mainCat: "Food", subCat: "Kimbap", img: "images/beef-kimbap.jpg" },
+  { id: 2, name_en: "Kimbap", name_ko: "김밥", price: 140, mainCat: "Food", subCat: "Kimbap", img: "images/kimbap.jpg" },
+  { id: 3, name_en: "Cheese Kimbap", name_ko: "치즈 김밥", price: 170, mainCat: "Food", subCat: "Kimbap", img: "images/cheese-kimbap.jpg" },
+  { id: 4, name_en: "Tuna Kimbap", name_ko: "참치 김밥", price: 170, mainCat: "Food", subCat: "Kimbap", img: "images/tuna-kimbap.jpg" },
+  { id: 5, name_en: "Egg Kimbap", name_ko: "계란말이 김밥", price: 170, mainCat: "Food", subCat: "Kimbap", img: "images/egg-kimbap.jpg" },
+  { id: 6, name_en: "Kimchi Kimbap", name_ko: "김치 김밥", price: 170, mainCat: "Food", subCat: "Kimbap", img: "images/kimchi-kimbap.jpg" },
+  { id: 7, name_en: "Spam Kimbap", name_ko: "스팸 김밥", price: 170, mainCat: "Food", subCat: "Kimbap", img: "images/spam-kimbap.jpg" },
+
+  // =========================
+  // BUNSIK
+  // =========================
+  { id: 8, name_en: "Seotteok Seotteok", name_ko: "소떡소떡", price: 100, mainCat: "Food", subCat: "Bunsik", img: "images/seotteok-seotteok.jpg" },
+  { id: 9, name_en: "Mozzarella Hotdog", name_ko: "모짜렐라 핫도그", price: 120, mainCat: "Food", subCat: "Bunsik", img: "images/mozarella-hotdog.jpg" },
+  { id: 10, name_en: "Fish Cake Bar", name_ko: "어묵바", price: 120, mainCat: "Food", subCat: "Bunsik", img: "images/fish-cake-bar.jpg" },
+  { id: 11, name_en: "Kimmari", name_ko: "김말이", price: 100, mainCat: "Food", subCat: "Bunsik", img: "images/kimmari.jpg" },
+  { id: 12, name_en: "Jin Mandu", name_ko: "진만두", price: 200, mainCat: "Food", subCat: "Bunsik", img: "images/jin-mandu.jpg" },
+  { id: 13, name_en: "Gun Mandu", name_ko: "군만두", price: 200, mainCat: "Food", subCat: "Bunsik", img: "images/gun-mandu.jpg" },
+  { id: 14, name_en: "Odeng", name_ko: "오뎅", price: 180, mainCat: "Food", subCat: "Bunsik", img: "images/odeng.jpg" },
+  { id: 15, name_en: "Tteokbokki", name_ko: "떡볶이", price: 200, mainCat: "Food", subCat: "Bunsik", img: "images/tteokpokki.jpg" },
+  { id: 16, name_en: "Rabokki", name_ko: "라볶이", price: 250, mainCat: "Food", subCat: "Bunsik", img: "images/rakpokki.jpg" },
+
+  // =========================
+  // DAKGANGJEONG
+  // =========================
+  { id: 17, name_en: "Original Dakgangjeong", name_ko: "오리지널 닭강정", price: 279, mainCat: "Food", subCat: "Dakgangjeong", img: "images/original.jpg" },
+  { id: 18, name_en: "Honey Garlic Dakgangjeong", name_ko: "허니갈릭 닭강정", price: 279, mainCat: "Food", subCat: "Dakgangjeong", img: "images/honey-garlic.jpg" },
+  { id: 19, name_en: "Buldak Mayo Dakgangjeong", name_ko: "불닭마요 닭강정", price: 299, mainCat: "Food", subCat: "Dakgangjeong", img: "images/buldak-mayo.jpg" },
+  { id: 20, name_en: "Bburinkle Dakgangjeong", name_ko: "뿌링클 닭강정", price: 299, mainCat: "Food", subCat: "Dakgangjeong", img: "images/bburingkle-cheese.jpg" },
+
+  // =========================
+  // DAKGANGJEONG MEALS
+  // =========================
+  { id: 21, name_en: "Original Chicken Meal", name_ko: "오리지널 치킨 정식", price: 199, mainCat: "Food", subCat: "Dakgangjeong Sets", img: "images/original-meal.jpg" },
+  { id: 22, name_en: "Honey Garlic Chicken Meal", name_ko: "허니갈릭 치킨 정식", price: 199, mainCat: "Food", subCat: "Dakgangjeong Sets", img: "images/honey-garlic-meal.jpg" },
+  { id: 23, name_en: "Buldak Mayo Chicken Meal", name_ko: "불닭마요 치킨 정식", price: 219, mainCat: "Food", subCat: "Dakgangjeong Sets", img: "images/buldak-mayo-meal.jpg" },
+  { id: 24, name_en: "Bburinkle Chicken Meal", name_ko: "뿌링클 치킨 정식", price: 219, mainCat: "Food", subCat: "Dakgangjeong Sets", img: "images/bburingkle-cheese-meal.jpg" },
+
+  // =========================
+  // KOREAN MEALS
+  // =========================
+  { id: 25, name_en: "Bossam", name_ko: "보쌈", price: 400, mainCat: "Food", subCat: "Meals", img: "images/bossam.jpg" },
+  { id: 26, name_en: "Galbitang", name_ko: "갈비탕", price: 380, mainCat: "Food", subCat: "Meals", img: "images/galbitang.jpg" },
+  { id: 27, name_en: "Bulgogi Jeongol", name_ko: "불고기 전골", price: 850, mainCat: "Food", subCat: "Meals", img: "images/bulgogi-jeongol.jpg" },
+  { id: 28, name_en: "Jeyuk", name_ko: "제육볶음", price: 250, mainCat: "Food", subCat: "Meals", img: "images/jeyuk.jpg" },
+  { id: 29, name_en: "Mandu Guk", name_ko: "만두국", price: 250, mainCat: "Food", subCat: "Meals", img: "images/manduguk.jpg" },
+  { id: 30, name_en: "Jjajangmyeon", name_ko: "짜장면", price: 250, mainCat: "Food", subCat: "Meals", img: "images/jjajangmyeon.jpg" },
+  { id: 31, name_en: "Bulgogi", name_ko: "불고기", price: 250, mainCat: "Food", subCat: "Meals", img: "images/bulgogi.jpg" },
+  { id: 45, name_en: "Omurice", name_ko: "오므라이스", price: 250, mainCat: "Food", subCat: "Meals", img: "images/omurice.jpg" },
+
+  // =========================
+  // SUSHI & MAKI
+  // =========================
+  { id: 32, name_en: "Dragon Roll", name_ko: "드래곤 롤", price: 180, mainCat: "Food", subCat: "Sushi", img: "images/dragon-roll.jpg" },
+  { id: 33, name_en: "Tofu Inari Sushi", name_ko: "유부초밥", price: 250, mainCat: "Food", subCat: "Sushi", img: "images/tofu-curd-sushi.jpg" },
+  { id: 34, name_en: "California Maki", name_ko: "캘리포니아 롤", price: 180, mainCat: "Food", subCat: "Sushi", img: "images/california-maki.jpg" },
+  { id: 35, name_en: "Crunch Maki", name_ko: "크런치 마키", price: 180, mainCat: "Food", subCat: "Sushi", img: "images/crunch-maki.jpg" },
+  { id: 36, name_en: "Tamago Roll", name_ko: "타마고 롤", price: 180, mainCat: "Food", subCat: "Sushi", img: "images/tamago-roll.jpg" },
+  { id: 37, name_en: "Crab Roll", name_ko: "크랩 롤", price: 120, mainCat: "Food", subCat: "Sushi", img: "images/crab-roll.jpg" },
+  { id: 38, name_en: "Futomaki", name_ko: "후토마키", price: 200, mainCat: "Food", subCat: "Sushi", img: "images/futo-maki.jpg" },
+  { id: 39, name_en: "Beef Maki", name_ko: "비프 마키", price: 200, mainCat: "Food", subCat: "Sushi", img: "images/beef-maki.jpg" },
+
+  // =========================
+  // SALADS
+  // =========================
+  { id: 40, name_en: "Oriental Chicken Salad", name_ko: "오리엔탈 치킨 샐러드", price: 180, mainCat: "Food", subCat: "Salad", img: "images/oriental-chicken.jpg" },
+  { id: 41, name_en: "Chicken Teriyaki Salad", name_ko: "치킨 데리야끼 샐러드", price: 180, mainCat: "Food", subCat: "Salad", img: "images/chicken-teriyaki.jpg" },
+  { id: 42, name_en: "Kani Salad", name_ko: "카니 샐러드", price: 180, mainCat: "Food", subCat: "Salad", img: "images/kani.jpg" },
+
+  // =========================
+  // TONKATSU
+  // =========================
+  { id: 43, name_en: "Curry Tonkatsu", name_ko: "카레 돈카츠", price: 250, mainCat: "Food", subCat: "Tonkatsu", img: "images/curry-tonkatsu.jpg" },
+  { id: 44, name_en: "Teriyaki Tonkatsu", name_ko: "데리야끼 돈카츠", price: 250, mainCat: "Food", subCat: "Tonkatsu", img: "images/teriyaki-tonkatsu.jpg" },
+
+  // =========================
+  // FRIED FOOD
+  // =========================
+  { id: 46, name_en: "Shrimp Tempura", name_ko: "새우튀김", price: 250, mainCat: "Food", subCat: "Fry", img: "images/tempura.jpg" },
+  { id: 47, name_en: "Calamari", name_ko: "오징어튀김", price: 250, mainCat: "Food", subCat: "Fry", img: "images/calamari.jpg" },
+  { id: 50, name_en: "French Fries", name_ko: "감자튀김", price: 100, mainCat: "Food", subCat: "Fry", img: "images/french-fries.jpg" },
+
+  // =========================
+  // NOODLES
+  // =========================
+  { id: 48, name_en: "Memil Soba", name_ko: "메밀소바", price: 230, mainCat: "Food", subCat: "Noodles", img: "images/memil-soba.jpg" },
+  { id: 49, name_en: "Udon", name_ko: "우동", price: 200, mainCat: "Food", subCat: "Noodles", img: "images/udon.jpg" },
+
+  // =========================
+  // EXTRA ADD-ONS
+  // =========================
+  { id: 51, name_en: "Rice", name_ko: "공깃밥", price: 50, mainCat: "Food", subCat: "Extra Add-ons", img: "images/rice.jpg" },
+  { id: 52, name_en: "Bburinkle Powder", name_ko: "뿌링클 가루", price: 30, mainCat: "Food", subCat: "Extra Add-ons", img: "images/bburingkle-powder.jpg" },
+  { id: 53, name_en: "Buldak Mayo Sauce", name_ko: "불닭마요 소스", price: 60, mainCat: "Food", subCat: "Extra Add-ons", img: "images/buldak-mayo.jpg" }
+];
 
   let currentMainCategory = "Food";
   let currentSubCategory = "All";
